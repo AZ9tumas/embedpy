@@ -1,10 +1,32 @@
-#include <pybind11/embed.h>
+#include <Python.h>
+#include <cstdio>
 
-namespace py = pybind11;
+int main(int argc, char **argv) {
+  PyStatus status;
+  PyConfig config;
+  PyConfig_InitPythonConfig(&config); // "python-like" defaults
 
-int main() {
+  config.isolated = 0;
 
-  py::print("Hello, World! (from embedded Python)");
+  status = PyConfig_SetBytesArgv(&config, argc, argv);
+  if (PyStatus_Exception(status))
+    goto fail;
 
-  return 0;
+  status = Py_InitializeFromConfig(&config);
+  if (PyStatus_Exception(status))
+    goto fail;
+
+  PyConfig_Clear(&config);
+
+  PyRun_SimpleString("import sys\n"
+                     "print('version:', sys.version.split()[0])\n");
+
+  return Py_FinalizeEx() < 0 ? 120 : 0;
+
+fail:
+  PyConfig_Clear(&config);
+  if (PyStatus_IsExit(status))
+    return status.exitcode;
+  Py_ExitStatusException(status); // does not return
+  return 1;
 }
