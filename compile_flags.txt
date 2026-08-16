@@ -1,3 +1,2 @@
 -std=c++17
--I/Users/az9umas/Library/Python/3.9/lib/python/site-packages/pybind11/include
--I/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/include/python3.9
+-I/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/include/python3.9
